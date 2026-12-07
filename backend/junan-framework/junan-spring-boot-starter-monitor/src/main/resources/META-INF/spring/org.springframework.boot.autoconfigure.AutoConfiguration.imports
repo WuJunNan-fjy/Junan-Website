@@ -1,0 +1,2 @@
+com.junan.boot.framework.tracer.config.JunanTracerAutoConfiguration
+com.junan.boot.framework.tracer.config.JunanMetricsAutoConfiguration

@@ -1,0 +1,44 @@
+The MIT License (MIT)
+
+Copyright (c) 2021 ruoyi-vue-pro
+Copyright (c) 2026 junan
+
+一、上游声明（Upstream Notice）
+
+本项目衍生自 ruoyi-vue-pro（芋道）开源项目：
+  https://github.com/YunaiV/ruoyi-vue-pro
+
+原项目以 The MIT License 授权，版权归原作者（ruoyi-vue-pro）所有。
+依据 MIT License 的要求，上述上游版权声明必须在本项目及其衍生作品中完整保留。
+任何人使用、复制、修改或分发本项目的全部或实质性部分时，均应同时保留该声明。
+
+二、改造声明（Modification Notice）
+
+Junan-Website 是在 ruoyi-vue-pro 基础上做的二次开发版本，改造内容包括：
+
+  * 包路径、模块名、artifactId 由 cn.iocoder.yudao / yudao-* 迁移为 com.junan.boot / junan-*
+  * 裁剪工作流、支付、商城、CRM、ERP、AI、公众号、报表、会员等未使用的业务模块
+  * 新增自建业务模块 junan-module：文章、留言、简历、书签、音乐、站点（友链/RSS/配置）、统计、订阅
+  * 新增访客站前端 web-front 与管理后台前端 web-admin 的业务页面
+  * 数据库脚本、错误码、菜单与配置的适配调整
+
+上述改造部分的版权归 junan 所有，同样以 The MIT License 授权。
+
+三、许可正文（License Text）
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

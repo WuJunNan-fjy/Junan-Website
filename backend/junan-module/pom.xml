@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <groupId>com.junan.boot</groupId>
+        <artifactId>junan</artifactId>
+        <version>${revision}</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+    <artifactId>junan-module</artifactId>
+    <packaging>jar</packaging>
+
+    <name>${project.artifactId}</name>
+    <description>
+        junan 业务模块，平移旧 Junan-Website 的业务能力：
+        留言(message)、文章(article)、评论(comment)、简历(cv)、书签(bookmarks)、RSS(rss) 等。
+    </description>
+
+    <dependencies>
+        <!-- Web + 安全（芋道自带 JWT/Sa-Token，替换旧自研拦截器） -->
+        <dependency>
+            <groupId>com.junan.boot</groupId>
+            <artifactId>junan-spring-boot-starter-web</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.junan.boot</groupId>
+            <artifactId>junan-spring-boot-starter-security</artifactId>
+        </dependency>
+        <!-- DB（MyBatis-Plus，替换旧 PageHelper） -->
+        <dependency>
+            <groupId>com.junan.boot</groupId>
+            <artifactId>junan-spring-boot-starter-mybatis</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.junan.boot</groupId>
+            <artifactId>junan-spring-boot-starter-redis</artifactId>
+        </dependency>
+        <!-- Excel 导出（留言审核列表可能用到） -->
+        <dependency>
+            <groupId>com.junan.boot</groupId>
+            <artifactId>junan-spring-boot-starter-excel</artifactId>
+        </dependency>
+        <!-- IP 归属地（留言记录解析 address） -->
+        <dependency>
+            <groupId>com.junan.boot</groupId>
+            <artifactId>junan-spring-boot-starter-biz-ip</artifactId>
+        </dependency>
+        <!-- 邮件通知（留言回复后通知访客），复用 system 模块的 MailSendApi -->
+        <dependency>
+            <groupId>com.junan.boot</groupId>
+            <artifactId>junan-module-system</artifactId>
+            <version>${revision}</version>
+        </dependency>
+        <!-- Markdown 转 HTML（文章正文、评论） -->
+        <dependency>
+            <groupId>org.commonmark</groupId>
+            <artifactId>commonmark</artifactId>
+            <version>0.21.0</version>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- 显式引用 compiler 插件，继承根 pom pluginManagement 中已配置的 Lombok / MapStruct 注解处理器路径。
+                 否则 Lombok 不生效，所有 @Data/@Builder 生成的 getter/setter 在编译期不存在。 -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>

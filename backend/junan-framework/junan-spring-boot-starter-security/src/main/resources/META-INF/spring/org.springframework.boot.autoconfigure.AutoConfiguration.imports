@@ -1,0 +1,3 @@
+com.junan.boot.framework.security.config.JunanSecurityAutoConfiguration
+com.junan.boot.framework.security.config.JunanWebSecurityConfigurerAdapter
+com.junan.boot.framework.operatelog.config.JunanOperateLogConfiguration

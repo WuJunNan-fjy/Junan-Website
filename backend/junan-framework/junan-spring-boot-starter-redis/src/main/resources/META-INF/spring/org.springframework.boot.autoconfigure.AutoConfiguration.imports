@@ -1,0 +1,2 @@
+com.junan.boot.framework.redis.config.JunanRedisAutoConfiguration
+com.junan.boot.framework.redis.config.JunanCacheAutoConfiguration

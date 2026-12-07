@@ -1,0 +1,2 @@
+com.junan.boot.framework.datapermission.config.JunanDataPermissionAutoConfiguration
+com.junan.boot.framework.datapermission.config.JunanDeptDataPermissionAutoConfiguration

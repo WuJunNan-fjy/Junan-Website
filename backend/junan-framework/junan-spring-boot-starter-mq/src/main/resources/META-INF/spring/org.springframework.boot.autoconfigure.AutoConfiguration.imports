@@ -1,0 +1,3 @@
+com.junan.boot.framework.mq.redis.config.JunanRedisMQProducerAutoConfiguration
+com.junan.boot.framework.mq.redis.config.JunanRedisMQConsumerAutoConfiguration
+com.junan.boot.framework.mq.rabbitmq.config.JunanRabbitMQAutoConfiguration

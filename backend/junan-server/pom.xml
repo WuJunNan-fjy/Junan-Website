@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <groupId>com.junan.boot</groupId>
+        <artifactId>junan</artifactId>
+        <version>${revision}</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+
+    <artifactId>junan-server</artifactId>
+    <packaging>jar</packaging>
+
+    <name>${project.artifactId}</name>
+    <description>
+        后端 Server 的主项目，通过引入需要 junan-module-xxx 的依赖，
+        从而实现提供 RESTful API 给 junan-ui-admin、junan-ui-user 等前端项目。
+        本质上来说，它就是个空壳（容器）！
+    </description>
+    <url>https://github.com/your-org/junan</url>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.junan.boot</groupId>
+            <artifactId>junan-module-system</artifactId>
+            <version>${revision}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.junan.boot</groupId>
+            <artifactId>junan-module-infra</artifactId>
+            <version>${revision}</version>
+        </dependency>
+
+        <!-- 业务模块：平移旧 Junan-Website 的业务 -->
+        <dependency>
+            <groupId>com.junan.boot</groupId>
+            <artifactId>junan-module</artifactId>
+            <version>${revision}</version>
+        </dependency>
+
+        <!-- 会员中心。默认注释，保证编译速度 -->
+<!--        <dependency>-->
+<!--            <groupId>com.junan.boot</groupId>-->
+<!--            <artifactId>junan-module-member</artifactId>-->
+<!--            <version>${revision}</version>-->
+<!--        </dependency>-->
+
+        <!-- 数据报表。默认注释，保证编译速度 -->
+<!--        <dependency>-->
+<!--            <groupId>com.junan.boot</groupId>-->
+<!--            <artifactId>junan-module-report</artifactId>-->
+<!--            <version>${revision}</version>-->
+<!--        </dependency>-->
+        <!-- 工作流。默认注释，保证编译速度 -->
+<!--        <dependency>-->
+<!--            <groupId>com.junan.boot</groupId>-->
+<!--            <artifactId>junan-module-bpm</artifactId>-->
+<!--            <version>${revision}</version>-->
+<!--        </dependency>-->
+        <!-- 支付服务。默认注释，保证编译速度 -->
+<!--        <dependency>-->
+<!--            <groupId>com.junan.boot</groupId>-->
+<!--            <artifactId>junan-module-pay</artifactId>-->
+<!--            <version>${revision}</version>-->
+<!--        </dependency>-->
+
+        <!-- 微信公众号模块。默认注释，保证编译速度 -->
+<!--        <dependency>-->
+<!--            <groupId>com.junan.boot</groupId>-->
+<!--            <artifactId>junan-module-mp</artifactId>-->
+<!--            <version>${revision}</version>-->
+<!--        </dependency>-->
+
+        <!-- 商城相关模块。默认注释，保证编译速度-->
+<!--        <dependency>-->
+<!--            <groupId>com.junan.boot</groupId>-->
+<!--            <artifactId>junan-module-product</artifactId>-->
+<!--            <version>${revision}</version>-->
+<!--        </dependency>-->
+<!--        <dependency>-->
+<!--            <groupId>com.junan.boot</groupId>-->
+<!--            <artifactId>junan-module-promotion</artifactId>-->
+<!--            <version>${revision}</version>-->
+<!--        </dependency>-->
+<!--        <dependency>-->
+<!--            <groupId>com.junan.boot</groupId>-->
+<!--            <artifactId>junan-module-trade</artifactId>-->
+<!--            <version>${revision}</version>-->
+<!--        </dependency>-->
+<!--        <dependency>-->
+<!--            <groupId>com.junan.boot</groupId>-->
+<!--            <artifactId>junan-module-statistics</artifactId>-->
+<!--            <version>${revision}</version>-->
+<!--        </dependency>-->
+
+        <!-- CRM 相关模块。默认注释，保证编译速度 -->
+<!--        <dependency>-->
+<!--            <groupId>com.junan.boot</groupId>-->
+<!--            <artifactId>junan-module-crm</artifactId>-->
+<!--            <version>${revision}</version>-->
+<!--        </dependency>-->
+
+        <!-- ERP 相关模块。默认注释，保证编译速度 -->
+<!--        <dependency>-->
+<!--            <groupId>com.junan.boot</groupId>-->
+<!--            <artifactId>junan-module-erp</artifactId>-->
+<!--            <version>${revision}</version>-->
+<!--        </dependency>-->
+
+        <!-- AI 大模型相关模块。默认注释，保证编译速度 -->
+<!--        <dependency>-->
+<!--            <groupId>com.junan.boot</groupId>-->
+<!--            <artifactId>junan-module-ai</artifactId>-->
+<!--            <version>${revision}</version>-->
+<!--        </dependency>-->
+
+        <!-- IoT 物联网相关模块。默认注释，保证编译速度 -->
+<!--        <dependency>-->
+<!--            <groupId>com.junan.boot</groupId>-->
+<!--            <artifactId>junan-module-iot-biz</artifactId>-->
+<!--            <version>${revision}</version>-->
+<!--        </dependency>-->
+
+        <!-- spring boot 配置所需依赖 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-configuration-processor</artifactId>
+            <optional>true</optional>
+        </dependency>
+
+        <!-- 服务保障相关 -->
+        <dependency>
+            <groupId>com.junan.boot</groupId>
+            <artifactId>junan-spring-boot-starter-protection</artifactId>
+        </dependency>
+
+    </dependencies>
+
+    <build>
+        <!-- 设置构建的 jar 包名 -->
+        <finalName>${project.artifactId}</finalName>
+        <plugins>
+            <!-- 打包 -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <version>${spring.boot.version}</version>
+                <configuration>
+                    <!-- BouncyCastle 是 JCE 签名提供者，嵌套在 fat jar 中无法通过签名校验，
+                         必须解包为普通 jar 加载，否则启动报 "JCE cannot authenticate the provider BC" -->
+                    <requiresUnpack>
+                        <dependency>
+                            <groupId>org.bouncycastle</groupId>
+                            <artifactId>bcprov-jdk18on</artifactId>
+                        </dependency>
+                        <dependency>
+                            <groupId>org.bouncycastle</groupId>
+                            <artifactId>bcpkix-jdk18on</artifactId>
+                        </dependency>
+                        <dependency>
+                            <groupId>org.bouncycastle</groupId>
+                            <artifactId>bcutil-jdk18on</artifactId>
+                        </dependency>
+                    </requiresUnpack>
+                </configuration>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>repackage</goal> <!-- 将引入的 jar 打入其中 -->
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>

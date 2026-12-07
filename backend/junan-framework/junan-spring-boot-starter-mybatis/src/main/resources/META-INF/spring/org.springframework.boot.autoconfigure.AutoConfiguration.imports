@@ -1,0 +1,3 @@
+com.junan.boot.framework.datasource.config.JunanDataSourceAutoConfiguration
+com.junan.boot.framework.mybatis.config.JunanMybatisAutoConfiguration
+com.junan.boot.framework.translate.config.JunanTranslateAutoConfiguration

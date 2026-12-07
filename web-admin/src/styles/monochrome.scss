@@ -1,0 +1,187 @@
+/* ============================================================
+ * 黑白极简主题（移植自旧项目 Frontend-Admin/src/assets/styles/element-ui.scss）
+ * 通过覆盖 Element Plus CSS 变量实现，无需改动业务组件
+ * 仅在浅色模式（html.light）生效，不影响暗黑模式
+ * 注意：组件强调色一律用 var(--el-color-primary)，默认黑色，
+ * 用户在设置抽屉更换主题色后可跟随变化
+ * ============================================================ */
+
+html.light {
+  /* 主色：纯黑，light 系列保持旧项目的灰阶层次 */
+  --el-color-primary: #000000;
+  --el-color-primary-light-3: #303133;
+  --el-color-primary-light-5: #606266;
+  --el-color-primary-light-7: #909399;
+  --el-color-primary-light-8: #c0c4cc;
+  --el-color-primary-light-9: #e4e7ed;
+  --el-color-primary-dark-2: #000000;
+
+  /* 文字灰阶 */
+  --el-text-color-primary: #303133;
+  --el-text-color-regular: #606266;
+  --el-text-color-secondary: #909399;
+  --el-text-color-placeholder: #c0c4cc;
+
+  /* 边框 */
+  --el-border-color: #e4e7ed;
+  --el-border-color-light: #ebeef5;
+  --el-border-color-lighter: #f2f6fc;
+
+  /* 背景 */
+  --el-bg-color: #ffffff;
+  --el-bg-color-page: #f5f7fa;
+  --el-fill-color: #f5f7fa;
+  --el-fill-color-light: #fafafa;
+
+  /* 圆角 */
+  --el-border-radius-base: 6px;
+  --el-border-radius-small: 4px;
+  --el-border-radius-round: 12px;
+
+  .el-button {
+    font-weight: 500;
+  }
+
+  .el-card {
+    border-radius: 10px;
+    border-color: #e4e7ed;
+    box-shadow: none !important;
+  }
+
+  .el-table th {
+    font-weight: 600;
+  }
+
+  /* ---- Tag 极简风：无边框浅灰底 + 状态圆点 ---- */
+  .el-tag {
+    --el-tag-bg-color: #f4f4f5;
+    --el-tag-border-color: transparent;
+    --el-tag-text-color: #52525b;
+    --el-tag-hover-color: #e4e4e7;
+    border: none;
+    font-weight: 500;
+  }
+
+  /* light 款在文字前加状态圆点，用颜色区分状态而保持整体黑白 */
+  .el-tag--light::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #a1a1aa;
+    margin-right: 6px;
+    flex-shrink: 0;
+  }
+
+  .el-tag--success {
+    --el-tag-bg-color: #f4f4f5;
+    --el-tag-border-color: transparent;
+    --el-tag-text-color: #52525b;
+  }
+
+  .el-tag--success.el-tag--light::before {
+    background: #16a34a;
+  }
+
+  .el-tag--warning {
+    --el-tag-bg-color: #f4f4f5;
+    --el-tag-border-color: transparent;
+    --el-tag-text-color: #52525b;
+  }
+
+  .el-tag--warning.el-tag--light::before {
+    background: #d97706;
+  }
+
+  .el-tag--danger {
+    --el-tag-bg-color: #f4f4f5;
+    --el-tag-border-color: transparent;
+    --el-tag-text-color: #52525b;
+  }
+
+  .el-tag--danger.el-tag--light::before {
+    background: #dc2626;
+  }
+
+  .el-tag--info {
+    --el-tag-bg-color: #f4f4f5;
+    --el-tag-border-color: transparent;
+    --el-tag-text-color: #71717a;
+  }
+
+  /* dark 款统一纯黑底白字 */
+  .el-tag--dark {
+    --el-tag-bg-color: #1d1d1f;
+    --el-tag-border-color: #1d1d1f;
+    --el-tag-text-color: #ffffff;
+    --el-tag-hover-color: #000000;
+  }
+
+  /* 开关选中态跟随主题色 */
+  .el-switch.is-checked .el-switch__core {
+    background-color: var(--el-color-primary);
+    border-color: var(--el-color-primary);
+  }
+
+  /* 单选/复选选中态跟随主题色 */
+  .el-radio__input.is-checked .el-radio__inner,
+  .el-checkbox__input.is-checked .el-checkbox__inner,
+  .el-checkbox__input.is-indeterminate .el-checkbox__inner {
+    background-color: var(--el-color-primary);
+    border-color: var(--el-color-primary);
+  }
+
+  .el-radio__input.is-checked + .el-radio__label,
+  .el-checkbox__input.is-checked + .el-checkbox__label {
+    color: var(--el-color-primary);
+  }
+
+  .el-select-dropdown__item.is-selected {
+    color: var(--el-color-primary);
+  }
+
+  /* 输入框 focus 边框跟随主题色 */
+  .el-input__wrapper.is-focus,
+  .el-textarea__inner:focus {
+    box-shadow: 0 0 0 1px var(--el-color-primary) inset;
+  }
+
+  .el-pagination.is-background .el-pager li.is-active {
+    background-color: var(--el-color-primary);
+  }
+
+  .el-link.el-link--primary {
+    --el-link-text-color: var(--el-color-primary);
+    --el-link-hover-text-color: var(--el-color-primary-light-5);
+  }
+
+  /* Tabs 激活线跟随主题色 */
+  .el-tabs__item.is-active,
+  .el-tabs__item:hover {
+    color: var(--el-color-primary);
+  }
+
+  .el-tabs__active-bar {
+    background-color: var(--el-color-primary);
+  }
+
+  /* Steps / Loading 图标 */
+  .el-step__head.is-process {
+    color: var(--el-color-primary);
+    border-color: var(--el-color-primary);
+  }
+
+  .el-loading-spinner .path {
+    stroke: var(--el-color-primary);
+  }
+
+  /* 树形控件选中节点 */
+  .el-tree-node__content:hover {
+    background-color: #f5f7fa;
+  }
+
+  .el-tree-node.is-current > .el-tree-node__content {
+    background-color: var(--el-color-primary-light-9) !important;
+    color: var(--el-color-primary);
+  }
+}

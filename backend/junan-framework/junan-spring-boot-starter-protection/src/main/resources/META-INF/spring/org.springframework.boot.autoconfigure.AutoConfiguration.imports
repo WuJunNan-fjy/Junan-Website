@@ -1,0 +1,4 @@
+com.junan.boot.framework.idempotent.config.JunanIdempotentConfiguration
+com.junan.boot.framework.lock4j.config.JunanLock4jConfiguration
+com.junan.boot.framework.ratelimiter.config.JunanRateLimiterConfiguration
+com.junan.boot.framework.signature.config.JunanApiSignatureAutoConfiguration

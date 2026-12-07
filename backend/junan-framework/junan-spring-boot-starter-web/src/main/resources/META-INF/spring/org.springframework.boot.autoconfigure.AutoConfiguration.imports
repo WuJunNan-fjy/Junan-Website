@@ -1,0 +1,7 @@
+com.junan.boot.framework.apilog.config.JunanApiLogAutoConfiguration
+com.junan.boot.framework.jackson.config.JunanJacksonAutoConfiguration
+com.junan.boot.framework.swagger.config.JunanSwaggerAutoConfiguration
+com.junan.boot.framework.web.config.JunanWebAutoConfiguration
+com.junan.boot.framework.xss.config.JunanXssAutoConfiguration
+com.junan.boot.framework.banner.config.JunanBannerAutoConfiguration
+com.junan.boot.framework.encrypt.config.JunanApiEncryptAutoConfiguration

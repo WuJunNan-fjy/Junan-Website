@@ -1,0 +1,98 @@
+######################################################################
+# Build Tools
+######################################################################
+.gradle
+/build/
+!gradle/wrapper/gradle-wrapper.jar
+
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+.flattened-pom.xml
+
+######################################################################
+# IDE
+######################################################################
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+nbproject/private/
+build/*
+nbbuild/
+dist/
+nbdist/
+.nb-gradle/
+
+### VS Code ###
+.vscode/
+
+######################################################################
+# Others
+######################################################################
+*.log
+*.xml.versionsBackup
+*.swp
+
+!*/build/*.java
+!*/build/*.html
+!*/build/*.xml
+
+### JRebel ###
+rebel.xml
+
+**/.DS_Store
+Thumbs.db
+
+######################################################################
+# Node / Frontend (junan-ui)
+######################################################################
+node_modules/
+dist/
+dist-ssr/
+.output
+coverage/
+*.local
+.env.*
+pnpm-lock.yaml
+yarn.lock
+package-lock.json
+
+######################################################################
+# 敏感配置：含明文凭据，本地保留、不进版本库
+# 说明：local/dev/prod 配置文件含真实密钥（AI key、加解密密钥、第三方
+#       appid/secret、支付回调地址等），务必排除。保留 .example 模板供他人参考。
+######################################################################
+# 排除所有环境专属配置
+**/application-local.yaml
+**/application-dev.yaml
+**/application-prod.yaml
+**/application-*.yaml
+
+# 例外：只保留示例模板
+!**/application.yaml
+!**/application-local.yaml.example
+!**/application-dev.yaml.example
+!**/application-prod.yaml.example
+
+######################################################################
+# 上传/导出目录（按需调整）
+######################################################################
+junan-server/*/upload/
+*.log
+
+######################################################################
+# IDE 私有文件
+######################################################################
+.workbuddy/

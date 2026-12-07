@@ -1,0 +1,53 @@
+# ---------- Node / 前端 ----------
+node_modules/
+dist/
+dist-ssr/
+.pnpm-store/
+.npmrc
+*.local
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---------- 环境变量与本地配置 ----------
+.env
+.env.*
+*.env
+!.env.example
+*.env.local
+
+# 本地个人配置：保留明文口令，不入库
+application-local.yaml
+
+# ---------- Java / Maven ----------
+target/
+!.mvn/wrapper/maven-wrapper.jar
+*.class
+*.jar
+*.war
+*.log
+.flattened-pom.xml
+
+# ---------- IDE / 编辑器 ----------
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+*.swp
+.DS_Store
+
+# ---------- 工作区工具数据 ----------
+.workbuddy/
+.trae-html-share-packages/
+
+# ---------- 本地临时产物 ----------
+backup/
+screenshots/
+
+# ---------- 缓存 ----------
+.cache/
+.eslintcache
+.stylelintcache
+vite.config.ts.timestamp-*
+vite.config.js.timestamp-*

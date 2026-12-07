@@ -1,0 +1,2 @@
+com.junan.boot.framework.quartz.config.JunanQuartzAutoConfiguration
+com.junan.boot.framework.quartz.config.JunanAsyncAutoConfiguration
